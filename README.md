@@ -4,6 +4,9 @@
 <img width="3840" height="2160" alt="the_raspberry_post" src="https://github.com/user-attachments/assets/9ca6659b-5408-4352-bae5-d9f6b906174b" />
 
 
+[Live Sample Edition](https://fordewi.github.io/the-raspberry-post/)
+
+
 ## Overview
 
 The Raspberry Post is a dynamically generated morning newspaper designed to be run on a Raspberry Pi 4 or higher. It scrapes provided RSS feeds, selects the most important stories of the day, and generates short descriptions of each event. It then pulls pictures for each article and applies modifications using the Pillow package to emulate the appearance of a 70s-era NYT newspaper. The entire pipeline generally completes in under 30 minutes on a Raspberry Pi 4 Model B using Qwen2.5-3B with 4-bit quantization.
