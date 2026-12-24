@@ -1,0 +1,11 @@
+.env
+web/latest.json]
+*.log
+
+.venv/
+__pycache__/
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db

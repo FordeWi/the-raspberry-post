@@ -1,0 +1,79 @@
+{
+  "edition_date": "Wednesday, December 23, 2026",
+  "generated_at": "06:51 AM",
+  "weather": {
+    "temperature_celsius": 20.5,
+    "condition": "Clear sky"
+  },
+  "story_count": 5,
+  "stories": [
+    {
+      "title": "Russian Strikes Kill at Least 10 in Ukraine",
+      "category": "International",
+      "importance": 10,
+      "source": "BBC News - World",
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+      "paragraphs": [
+        "Russian strikes on Kyiv, Zaporizhzhia and Dnipro killed at least 10 people and injured two dozen civilians ahead of the first of three planned 48-hour ceasefires set to begin on Wednesday night. The attacks, described as the most sustained on Kyiv in recent weeks, began with a wave of drones followed by at least a dozen ballistic missiles hitting the city.",
+        "In Zaporizhzhia, seven people were killed, including a mother and her two daughters, when a drone struck an apartment building. Ukrainian President Volodymyr Zelensky accused Russia of committing another \"war crime\" ahead of Christmas, calling for the world to remain vigilant.",
+        "Kyrylo Budanov, head of the president's office, described the attacks on civilian infrastructure as a \"rare perversion\" one day before the ceasefire and on the eve of Christmas. Both sides deny targeting civilians.",
+        "In Kyiv, two people were killed and 18 injured, according to the Ukrainian state rescue service DSNS. Emergency crews were trying to rescue at least one family from rubble in a western suburb. Residential buildings, schools, and infrastructure sites were hit by Russian ballistic missiles. Two apartment buildings were damaged, and emergency power cuts plunged streets into darkness.",
+        "The BBC's correspondent in Kyiv described the attacks as relentless, with jet-powered drones being intercepted by the city's air defense units and window-rattling blasts of missiles heard for hours overnight. Thousands of people had been sheltering underground due to the power outages.",
+        "Kyiv authorities confirmed on Wednesday morning that 360,000 families were without power following the strikes, while Ukraine's main power provider, DTEK, reported that emergency power outages remain in place across the capital. Unofficial reports suggested two major power plants had been struck.",
+        "The BBC correspondent noted this felt like one of the most savage attacks on Kyiv in recent times, even though the known number of fatalities remains relatively low given the scale of the strikes."
+      ],
+      "local_image": "images/story_0.png"
+    },
+    {
+      "title": "NASA Astronauts Gear Up for Christmas Eve Spacewalk",
+      "category": "Space",
+      "importance": 8,
+      "source": "CBS News - US",
+      "url": "https://www.cbsnews.com/news/christmas-eve-spacewalk-space-station-cooling-system-repair/",
+      "paragraphs": [
+        "NASA astronauts Anil Menon and Joshua Kutryk are scheduled to conduct a spacewalk on Christmas Eve to repair a failed ammonia pump in one of the International Space Station's cooling systems. The failure of the pump, which is part of the station's two primary thermal control loops, prompted power downs to prevent overheating of critical equipment.",
+        "The spacewalk will be the third time NASA has had to replace a failed pump module since 2010 and 2013, requiring three and two EVAs respectively. The repairs are complicated but essential, as the coolant loops are crucial to station operations. Despite the holiday season, NASA managers are confident in their teams to resolve the issue quickly.",
+        "The latest problem occurred on Monday when a remote power controller (RPC) tripped after a voltage spike. Attempts to restart the pump were unsuccessful, necessitating additional spacewalks to complete the repair work. The spacewalkers will need at least two and possibly three EVAs, with a second excursion planned for December 26th. A third excursion could be necessary if more time is needed to finish the repairs.",
+        "The spacewalk is complicated but critical, as the coolant loops are essential to station operations. NASA Administrator Jared Isaacman noted that this disruption will keep many people busy through Christmas and the remainder of the year, emphasizing the importance of resolving the issue promptly."
+      ],
+      "local_image": "images/story_1.png"
+    },
+    {
+      "title": "For First Time Since 1940s, Ukrainian Steelworks Go Cold",
+      "category": "Ukraine Economy",
+      "importance": 6,
+      "source": "New York Times - World",
+      "url": "https://www.nytimes.com/2026/12/22/world/europe/ukraine-steel-kryvyi-rih.html",
+      "paragraphs": [
+        "In a significant economic blow to Ukraine, the steelworks in the city of Dnipropetrovsk have ceased operations for the first time since the 1940s. The plant, which employs thousands of workers, has become a target in Russia's economic warfare against Ukraine. President Volodymyr Zelensky has warned that the closure could result in the loss of thousands of jobs. The plant’s shutdown underscores the severe impact of Russia's ongoing invasion and sanctions on Ukraine's industrial sector."
+      ],
+      "local_image": "images/story_2.png"
+    },
+    {
+      "title": "Protests in Beirut Escalate Amid Government Standoff",
+      "category": "Politics",
+      "importance": 4,
+      "source": "New York Times - World",
+      "url": "https://www.nytimes.com/2026/12/23/world/middleeast/lebanon-beirut-protests-hezbollah.html",
+      "paragraphs": [
+        "Protests in Beirut have entered their third week, with the situation growing increasingly tense as the Lebanese government seeks to disarm Hezbollah supporters without provoking an internal conflict. Demonstrators continue to block major roads and public transportation, bringing the city to a near standstill. The standoff highlights the complex political dynamics within Lebanon, where the government faces a significant dilemma in addressing the ongoing crisis. As tensions escalate, the country remains on the brink of further instability, with many concerned about the potential for violence and unrest."
+      ],
+      "local_image": "images/story_3.png"
+    },
+    {
+      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "category": "Technology Security",
+      "importance": 3,
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+      "paragraphs": [
+        "Security researchers have identified a long-standing vulnerability in the Linux kernel, designated CVE-2026-145930 and rated with a CVSS severity of 7.8 (high). The Dirty Wrap flaw, discovered by the public disclosure on December 16, allows unprivileged local users to gain root privileges on affected systems within seconds. This vulnerability, which dates back to 2018, has not been patched in many systems.",
+        "Dirty Wrap exploits unauthorized modification of cached file data, a technique previously used in other Linux kernel vulnerabilities such as Copy Fail and Dirty Frag. Mitigations for these previous flaws do not protect against Dirty Wrap. The exploit requires an existing foothold with local code execution to initiate the attack. Notably, Dirty Wrap is not a standalone remote exploit.",
+        "Despite patches being available for many affected systems, the vulnerability remains active in some kernel versions. The flaw poses a threat across desktop, cloud, and enterprise environments. Security testing revealed that the bug was effective on multiple Linux distributions, including Debian, Fedora, RHEL, SUSE, and Amazon Linux. Many Ubuntu installations remain vulnerable.",
+        "The core of the vulnerability lies within the Linux kernel's internal workings. kTLS (kernel Transport Layer Security) allows applications to delegate encryption tasks to the kernel, while page caching keeps file contents in RAM for quick access. A simple coding error permits data to be written to memory that should not be editable without write permissions for the application. This results in unprivileged users being able to alter cached file data without permission to edit the original files. The modified cache contents can then be accessed and used by other programs, even though the original file on disk remains unchanged.",
+        "The researchers noted that on-disk integrity checks often fail to detect this issue due to the altered cache contents. This makes the vulnerability particularly concerning for system security."
+      ],
+      "local_image": "images/story_4.png"
+    }
+  ]
+}

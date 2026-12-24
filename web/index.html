@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Raspberry Post</title>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        /* Broadsheet Base Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fbfbf9;
+            color: #111111;
+            font-family: "Georgia", "Times New Roman", "Baskerville", serif;
+            line-height: 1.45;
+            padding: 1.5rem 1rem;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .newspaper-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            border-left: 1px solid #111;
+            border-right: 1px solid #111;
+            padding: 0 1.5rem;
+            background: #ffffff;
+        }
+
+        /* Masthead */
+        .masthead-title {
+            text-align: center;
+            padding: 1.5rem 0 0.5rem 0;
+        }
+
+        .masthead-title h1 {
+            font-family: "Old English Text MT", "Cloister Black", "UnifrakturMaguntia", "Playfair Display", "Georgia", serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            margin: 0;
+        }
+
+        /* Dateline Strip (Double Rules) */
+        .dateline-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #111;
+            border-bottom: 3px double #111;
+            padding: 0.35rem 0.5rem;
+            margin-top: 5px;
+            margin-bottom: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+
+        /* Top Deck: Primary Stories */
+        .top-deck {
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 1.5rem;
+            border-bottom: 2px solid #111;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lead-story {
+            border-right: 1px solid #111;
+            padding-right: 1.5rem;
+        }
+
+        .secondary-lead {
+            padding-left: 0;
+        }
+
+        /* Typography & Layouts */
+        .category-slug {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            border-bottom: 1px solid #111;
+            margin-bottom: 0.5rem;
+            padding-bottom: 1px;
+        }
+
+        .lead-story h2 {
+            font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.85rem;
+        }
+
+        .secondary-lead h2 {
+            font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Images */
+        .story-image {
+            width: 100%;
+            height: auto;
+            margin-bottom: 0.75rem;
+            border: 1px solid #111;
+            object-fit: cover;
+            /* Simulates physical ink absorbing into the paper background */
+            mix-blend-mode: multiply;
+            opacity: 0.85;
+        }
+
+        /* Clickable Source Byline */
+        .byline {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px dotted #999;
+            padding-bottom: 0.35rem;
+        }
+
+        .byline a {
+            color: #111;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .byline a:hover {
+            border-bottom: 1px solid #111;
+        }
+
+        /* Broadsheet Columns */
+        .multi-column-text {
+            column-count: 2;
+            column-gap: 1.5rem;
+            column-rule: 1px solid #e0e0e0;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .single-column-text {
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .article-body p {
+            font-size: 0.92rem;
+            line-height: 1.48;
+            margin-bottom: 0;
+            text-indent: 1.25rem;
+        }
+
+        .article-body p:first-of-type {
+            text-indent: 0;
+        }
+
+        /* Drop Cap for Lead Article */
+        .lead-story .article-body p:first-of-type::first-letter {
+            float: left;
+            font-size: 3.4rem;
+            line-height: 0.8;
+            padding-top: 4px;
+            padding-right: 8px;
+            padding-bottom: 2px;
+            font-weight: 800;
+            font-family: "Times New Roman", serif;
+        }
+
+        /* Bottom Deck: 3-Column Base */
+        .bottom-deck {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        .sub-story {
+            border-right: 1px solid #111;
+            padding-right: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sub-story:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .sub-story h3 {
+            font-size: 1.2rem;
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        /* Footer Stamp */
+        .broadsheet-footer {
+            border-top: 3px double #111;
+            padding: 0.75rem 0;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.75px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .dateline-bar {
+                flex-direction: column;
+                gap: 0.25rem;
+                text-align: center;
+                padding: 0.75rem 0;
+            }
+            .top-deck {
+                grid-template-columns: 1fr;
+            }
+            .lead-story {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid #111;
+                padding-bottom: 1.5rem;
+            }
+            .bottom-deck {
+                grid-template-columns: 1fr;
+            }
+            .sub-story {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid #111;
+                padding-bottom: 1.5rem;
+            }
+            .multi-column-text {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="newspaper-container" x-data="newspaperApp()">
+
+        <!-- Loading Notice -->
+        <div x-show="loading" style="text-align: center; padding: 8rem 0;">
+            <h2 style="font-weight: 400; font-size: 1.5rem;">Loading...</h2>
+        </div>
+
+        <!-- Error Notice -->
+        <div x-show="error" style="display: none; padding: 3rem 1rem; text-align: center; color: #111;">
+            <h3>Error Loading Content</h3>
+            <p x-text="error" style="font-family: monospace; font-size: 0.85rem; margin-top: 0.5rem;"></p>
+        </div>
+
+        <!-- Rendered Broadsheet -->
+        <div x-show="!loading && !error" style="display: none;">
+
+            <!-- Header Deck -->
+            <header>
+                <div class="masthead-title">
+                    <h1>The Raspberry Post</h1>
+                </div>
+
+                <div class="dateline-bar">
+                    <span x-text="data.edition_date"></span>
+                    <span x-text="data.weather.temperature_celsius + '°C, ' + data.weather.condition"></span>
+                    <span>Generated: <span x-text="data.generated_at"></span></span>
+                </div>
+            </header>
+
+            <!-- Top Deck (Hero & Secondary Feature) -->
+            <section class="top-deck">
+
+                <!-- Lead Story (Story 1 - Importance 10) -->
+                <article class="lead-story" x-show="data.stories.length > 0">
+                    <span class="category-slug" x-text="data.stories[0]?.category"></span>
+                    <h2 x-text="data.stories[0]?.title"></h2>
+
+                    <!-- Dynamic Grayscale Image -->
+                    <template x-if="data.stories[0]?.local_image">
+                        <img :src="data.stories[0].local_image" alt="Lead story image" class="story-image">
+                    </template>
+
+                    <div class="byline">
+                        <a :href="data.stories[0]?.url" target="_blank" rel="noopener noreferrer" x-text="data.stories[0]?.source"></a>
+                    </div>
+                    <div class="article-body multi-column-text">
+                        <template x-for="p in data.stories[0]?.paragraphs">
+                            <p x-text="p"></p>
+                        </template>
+                    </div>
+                </article>
+
+                <!-- Secondary Lead (Story 2 - Importance 8) -->
+                <article class="secondary-lead" x-show="data.stories.length > 1">
+                    <span class="category-slug" x-text="data.stories[1]?.category"></span>
+                    <h2 x-text="data.stories[1]?.title"></h2>
+
+                    <!-- Dynamic Grayscale Image -->
+                    <template x-if="data.stories[1]?.local_image">
+                        <img :src="data.stories[1].local_image" alt="Secondary story image" class="story-image">
+                    </template>
+
+                    <div class="byline">
+                        <a :href="data.stories[1]?.url" target="_blank" rel="noopener noreferrer" x-text="data.stories[1]?.source"></a>
+                    </div>
+                    <div class="article-body single-column-text">
+                        <template x-for="p in data.stories[1]?.paragraphs">
+                            <p x-text="p"></p>
+                        </template>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Bottom Deck (Stories 3, 4, 5 in Three Distinct Columns) -->
+            <section class="bottom-deck" x-show="data.stories.length > 2">
+
+                <template x-for="(story, idx) in data.stories.slice(2)" :key="idx">
+                    <article class="sub-story">
+                        <span class="category-slug" x-text="story.category"></span>
+                        <h3 x-text="story.title"></h3>
+                        <div class="byline">
+                            <a :href="story.url" target="_blank" rel="noopener noreferrer" x-text="story.source"></a>
+                        </div>
+                        <div class="article-body single-column-text">
+                            <template x-for="p in story.paragraphs">
+                                <p x-text="p"></p>
+                            </template>
+                        </div>
+                    </article>
+                </template>
+
+            </section>
+
+            <!-- Broadsheet Footer -->
+            <footer class="broadsheet-footer">
+                <span>The Raspberry Post</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Alpine Lifecycle -->
+    <script>
+        function newspaperApp() {
+            return {
+                loading: true,
+                error: null,
+                data: {
+                    edition_date: '',
+                    generated_at: '',
+                    weather: { temperature_celsius: '--', condition: 'Unavailable' },
+                    stories: []
+                },
+
+                init() {
+                    fetch(`latest.json?t=${new Date().getTime()}`)
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(json => {
+                            this.data = json;
+                            this.loading = false;
+                        })
+                        .catch(err => {
+                            console.error("Newspaper load error:", err);
+                            this.error = err.message;
+                            this.loading = false;
+                        });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
